@@ -73,6 +73,15 @@
     border: none;
     font-size: medium;
 }
+.logoutBtn:hover{
+    color: #f5b501;
+    background-color: white;
+    border: 2px solid #f5b501;
+}
+.logoutBtn:active {
+  transform: scale(0.95);
+  background-color: #b98200;
+}
 .cancelBtn{
     background-color: white;
     border-radius: 12px;

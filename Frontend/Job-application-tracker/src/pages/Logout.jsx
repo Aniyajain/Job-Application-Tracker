@@ -54,7 +54,7 @@ function Logout(){
                        <div style={{color: "gray", fontSize: "20px"}}>You will redirected to the login page. </div>
 
                        <div className="btnArrange">
-                        <button className="logoutBtn">Logout</button>
+                        <button className="logoutBtn" onClick={()=>navigate("/login")}>Logout</button>
                         <button className="cancelBtn">Cancel <ArrowRight /></button>
                        </div>
                        </div>

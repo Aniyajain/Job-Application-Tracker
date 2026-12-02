@@ -125,6 +125,16 @@
     background-color: #f5b501;
     
 }
+.btnSearch:hover{
+    color: #f5b501;
+    background-color: white;
+    border: 2px solid #f5b501;
+
+}
+.btnSearch:active{
+      transform: scale(0.95);
+  background-color: #b98200;
+}
 .btns{
     display: flex;
     flex-direction: row;

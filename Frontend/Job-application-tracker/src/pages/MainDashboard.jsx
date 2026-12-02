@@ -152,8 +152,8 @@ function MainDashboard(){
                 <div className="pt3">
                     <div className="bx1pt3">
                         <div className="quickAct">Quick Actions</div>
-                        <div className="Browsejobs"> <Handshake />Browse Jobs</div>
-                        <div className="Browsejobs"> <ChartLine />View Insights</div>
+                        <div className="Browsejobs" onClick={()=>(navigate("/Add"))}> <Handshake />Browse Jobs</div>
+                        <div className="Browsejobs" onClick={()=>(navigate("/Applications"))}> <ChartLine />View Insights</div>
 
                     </div>
                     <div className="bx2pt3">
