@@ -32,6 +32,8 @@ function AddApplication() {
   const [jobtype, setJobType] = useState("");
   const [experience, setExperience] = useState("Any Experience");
   const [salary, setSalary] = useState(0);
+  const [jobs , setjobs] = useState([]);
+  const [currentpage , setCurrentpage] = useState(0);
   const JobData = async()=>{
     try {
       const response = await axios.post("http://localhost:5000/jobapi/createJob" , {
@@ -45,9 +47,16 @@ function AddApplication() {
       });
       if(response.status == 200){
         toast.success("Data send successfully");
+          setjobs(response.data.jobs.jobs);
+      setCurrentpage(0);
+        
 
       }
       console.log(response.data);
+      // console.log("Complete response:", response.data);
+console.log("Jobs:", response.data.jobs);
+console.log("Is Array:", Array.isArray(response.data.jobs));
+    
       
     } catch (error) {
       if(error.response && error.response.status == 500){
@@ -58,6 +67,9 @@ function AddApplication() {
     }
 
   }
+  const jobsperpage = 2;
+  const startIndex = currentpage*jobsperpage;
+  const visiblejobs = jobs.slice(startIndex , startIndex+jobsperpage);
   return (
     <>
     <div>
@@ -271,6 +283,7 @@ function AddApplication() {
 
             <div className="allResult">
               <div className="sByside">
+
                 <div className="titleResult">
                   Showing 10 results for{" "}
                   <span style={{ color: "#f5b501" }}>"Software Engineer"</span>
@@ -285,7 +298,10 @@ function AddApplication() {
                   </select>
                 </div>
               </div>
-              <div className="Googlejob">
+              {visiblejobs.map((job , Index)=>(
+
+              
+              <div className="Googlejob" key={Index}>
                 <img
                   src="https://yt3.googleusercontent.com/r99eRlOesQkJe7pOzDY4JazAlhidoVp-0syxBnYjfeHdmUXGa5zOxcozaxKF2oPHg3RkglecZQ=s900-c-k-c0x00ffffff-no-rj"
                   alt="loading..."
@@ -298,12 +314,12 @@ function AddApplication() {
                   }}
                 />
                 <div className="Software">
-                  <div className="RoleName">Software Engineer</div>
-                  <div className="companyName">Google</div>
+                  <div className="RoleName">{job.title}</div>
+                  <div className="companyName">{job.company}</div>
                   <div className="joiningdetail">
                     <div className="iconAll">
                       {" "}
-                      <MapPin size={13} /> Bangalore, India
+                      <MapPin size={13} /> {job.location}
                     </div>
                     <div className="iconAll">
                       {" "}
@@ -315,8 +331,7 @@ function AddApplication() {
                     </div>
                   </div>
                   <div className="jobdescript">
-                    Work on scalable systems and help build products used by
-                    billions..
+                    {job.description}
                   </div>
                 </div>
                 <div>
@@ -354,87 +369,87 @@ function AddApplication() {
                     </button>
                   </div>
                 </div>
-              </div>
-              <div className="Googlejob">
-                <img
-                  src="https://play-lh.googleusercontent.com/mlWjVjxflQoYJHBBgDQ08FqT8i3KnDG__2RH8P-GWOKlEPAIo8TllTZo3HDQ3J5zlO6oAhc1FAv0Bf2on0wL8w=s256-rw"
-                  alt="loading..."
-                  style={{
-                    width: "50px",
-                    height: "50px",
-                    borderRadius: "40px",
-                    marginTop: "28px",
-                    marginRight: "10px",
-                  }}
-                />
-                <div className="Software">
-                  <div className="RoleName">Software Engineer</div>
-                  <div className="companyName">Google</div>
-                  <div className="joiningdetail">
-                    <div className="iconAll">
-                      {" "}
-                      <MapPin size={13} /> Bangalore, India
-                    </div>
-                    <div className="iconAll">
-                      {" "}
-                      <BriefcaseBusiness size={13} /> Full Time
-                    </div>
-                    <div className="iconAll">
-                      <StarCheck size={13} />
-                      0-2 Yrs
-                    </div>
-                  </div>
-                  <div className="jobdescript">
-                    Work on scalable systems and help build products used by
-                    billions..
-                  </div>
-                </div>
-                <div>
-                  <div
-                    className="iconAll"
-                    style={{
-                      color: "#f5b501",
-                      fontWeight: "600",
-                      marginTop: "20px",
-                      fontSize: "20px",
-                      marginLeft: "70px",
-                    }}
-                  >
-                    <IndianRupee size={13} />
-                    12L - 20L
-                  </div>
-                  <div
-                    style={{
-                      color: "#5B7690",
-                      fontWeight: "600",
-                      margin: "10px",
-                      marginLeft: "70px",
-                    }}
-                  >
-                    Posted 1 Day ago
-                  </div>
-                  <div className="btnAlign">
-                    <button className="btnSave">
-                      {" "}
-                      <Bookmark />
-                      Save
-                    </button>
-                    <button className="btnApply">
-                      Apply Now <SquareArrowOutUpRight />
-                    </button>
-                  </div>
-                </div>
-              </div>
+              </div>))}
+              {/* // <div className="Googlejob">
+              //   <img */}
+              {/* //     src="https://play-lh.googleusercontent.com/mlWjVjxflQoYJHBBgDQ08FqT8i3KnDG__2RH8P-GWOKlEPAIo8TllTZo3HDQ3J5zlO6oAhc1FAv0Bf2on0wL8w=s256-rw"
+              //     alt="loading..."
+              //     style={{
+              //       width: "50px",
+              //       height: "50px",
+              //       borderRadius: "40px",
+              //       marginTop: "28px",
+              //       marginRight: "10px",
+              //     }}
+              //   />
+              //   <div className="Software">
+              //     <div className="RoleName">Software Engineer</div>
+              //     <div className="companyName">Google</div>
+              //     <div className="joiningdetail">
+              //       <div className="iconAll">
+              //         {" "}
+              //         <MapPin size={13} /> Bangalore, India
+              //       </div>
+              //       <div className="iconAll">
+              //         {" "}
+              //         <BriefcaseBusiness size={13} /> Full Time
+              //       </div>
+              //       <div className="iconAll">
+              //         <StarCheck size={13} />
+              //         0-2 Yrs
+              //       </div>
+              //     </div>
+              //     <div className="jobdescript">
+              //       Work on scalable systems and help build products used by
+              //       billions..
+              //     </div>
+              //   </div>
+              //   <div>
+              //     <div
+              //       className="iconAll"
+              //       style={{
+              //         color: "#f5b501",
+              //         fontWeight: "600",
+              //         marginTop: "20px",
+              //         fontSize: "20px",
+              //         marginLeft: "70px",
+              //       }}
+              //     >
+              //       <IndianRupee size={13} />
+              //       12L - 20L
+              //     </div>
+              //     <div
+              //       style={{
+              //         color: "#5B7690",
+              //         fontWeight: "600",
+              //         margin: "10px",
+              //         marginLeft: "70px",
+              //       }}
+              //     >
+              //       Posted 1 Day ago
+              //     </div>
+              //     <div className="btnAlign">
+              //       <button className="btnSave">
+              //         {" "}
+              //         <Bookmark />
+              //         Save
+              //       </button>
+              //       <button className="btnApply">
+              //         Apply Now <SquareArrowOutUpRight />
+              //       </button>
+              //     </div>
+              //   </div>
+              // </div> */}
               <div className="AllAppli">
                 <div style={{ fontWeight: "bold" }}>
                   Showing 1-5 of 5 applications
                 </div>
                 <div>
-                  <button className="leftbtn">
+                  <button className="leftbtn" onClick={()=>setCurrentpage(prev => prev-1)} disabled={currentpage === 0}>
                     <ChevronLeft size={14} />
                   </button>
                   <span className="pageNo">1</span>
-                  <button className="rightbtn">
+                  <button className="rightbtn" onClick={()=>setCurrentpage(prev => prev+1)} disabled ={(currentpage + 1) * jobsperpage >= jobs.length}>
                     <ChevronRight size={14} />
                   </button>
                 </div>
