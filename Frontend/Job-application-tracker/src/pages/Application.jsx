@@ -1,3 +1,4 @@
+import{useState , useEffect } from "react";
 import React from "react";
 import "../pagesCSS/Application.css";
 import {Search ,Bell, CircleUser, LogOut, Bookmark , SquarePlus, LayoutGrid , House, Goal, BriefcaseBusiness, MapPin, ChartNoAxesColumnIncreasing, IndianRupee , RotateCcw, StarCheck , SquareArrowOutUpRight, BookText, Eye, Trash, ChevronLeft, ChevronRight}from "lucide-react";
@@ -5,6 +6,10 @@ import IITDLOGO from "../assets/IITDLOGO.png";
 import { Navigate, useNavigate } from "react-router-dom";
 function Application(){
     const navigate = useNavigate();
+    const [saved , setSavedJobs] = useState(()=>{
+        return JSON.parse(localStorage.getItem("savedjobs" )|| []);
+    });
+    console.log(saved);
     return(
         <div>
             <div className="topalignment1">
@@ -55,6 +60,50 @@ function Application(){
             </div>
     </div>
     <table>
+  <thead>
+    <tr className="PreviousdataHeading">
+      <th>Company</th>
+      <th>Role</th>
+      <th>Applied on</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {saved.map((job) => (
+      <tr className="Previousdata" key={job.id}>
+        <td className="ImgName">
+          {job.company}
+        </td>
+
+        <td>{job.title}</td>
+
+        <td>
+          {job.savedOn || "Not available"}
+        </td>
+
+        <td>
+          <span className="Applied">Saved</span>
+        </td>
+
+        <td>
+          <span>
+            <Eye />
+            <Trash style={{ color: "red" }} />
+          </span>
+        </td>
+      </tr>
+    ))}
+
+    <tr>
+      <td colSpan="5">
+        Showing {saved.length} saved jobs
+      </td>
+    </tr>
+  </tbody>
+</table>
+   {/* <table>
         <thead>
             <tr  className="PreviousdataHeading">
                 <th>Company </th>
@@ -63,7 +112,10 @@ function Application(){
                 <th>Status </th>
                 <th>Action</th>
             </tr>
-            <tr className="Previousdata">
+            {saved.map((job) =>(
+        
+    ))} 
+    <tr className="Previousdata">
                 <td className="ImgName"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjeX6ku69_92RMDzmUn_e0swxsNonUDN2JaTZ_XamgOw&s=10" style={{borderRadius: "50%" , width: "30px" , height:"30px" }} /> Google</td>
                 <td>Software Engineer</td>
                 <td>Aug 25, 2026</td>
@@ -108,7 +160,7 @@ function Application(){
                 </td>
             </tr>
         </thead>
-    </table>
+    </table> */}
 </div>
       </div>
 

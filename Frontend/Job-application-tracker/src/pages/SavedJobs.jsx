@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState , useEffect } from "react";
 import "../pagesCSS/SavedJobs.css";
 import {Search ,Bell, CircleUser, LogOut, Bookmark , SquarePlus, LayoutGrid , House, Goal, BriefcaseBusiness, MapPin, ChartNoAxesColumnIncreasing, IndianRupee , RotateCcw, StarCheck , SquareArrowOutUpRight , ArrowRight , Trash , Star}from "lucide-react";
 import IITDLOGO from "../assets/IITDLOGO.png";
@@ -6,6 +6,13 @@ import {  useNavigate } from "react-router-dom";
 function SavedJobs(){
     const navigate = useNavigate();
     const [hover , setHover] = useState(false);
+    const[currentpage , setCurrentPage] = useState(0);
+    const [saved , setSavedjob] = useState(()=>{
+        return JSON.parse(localStorage.getItem("savedjobs" )|| [])
+    });
+    const jobsperpage = 3;
+    const startIndex = currentpage *jobsperpage;
+    const visiblejob = saved.slice(startIndex , currentpage+jobsperpage);
     return(
         <div>
                           <div className="topalignment1">
@@ -57,17 +64,18 @@ function SavedJobs(){
                                     <div  style={{display: "flex" , alignItems: "center" , gap: "10px" , color : "#f5b501" , fontSize : "34px" , fontWeight: "bold", marginLeft : "20px" , marginBottom : "10px" , marginTop : "20px"}}> <Bookmark  size={34}/>Saved Jobs</div>
                                 <div style={{fontSize: "20px" , marginLeft : "20px" , color: "gray"}}>Jobs you have saved for later. Don't miss out on these opportunity ! </div>
                                 </div>
-                                <div style={{display: "flex" , alignItems: "center" , gap: "10px" , color: hover ? "white":"#f5b501" , backgroundColor: hover ? "#F9D166" : "white",fontSize: "24px" , border: "2px solid #f5b501" , borderRadius: "12px" , height: "30px" ,padding: "7px", marginTop: "30px" , fontWeight: "bold"}} onMouseEnter={()=> setHover(true)}
-                                    onMouseLeave={()=>setHover(false)}>View All <ArrowRight /></div>
+                                <div style={{display: "flex" , alignItems: "center" , gap: "12px" , color: hover ? "white":"#f5b501" , backgroundColor: hover ? "#F9D166" : "white",fontSize: "24px" , border: "2px solid #f5b501" , borderRadius: "12px" , height: "30px" ,padding: "7px", marginTop: "30px" , fontWeight: "bold" , marginLeft: "-12px"}} onMouseEnter={()=> setHover(true)}
+                                    onMouseLeave={()=>setHover(false)} onClick={()=>setCurrentPage(prev=>prev+1)}>View All <ArrowRight /></div>
                                 
                               </div>
                                <div>
-                                <div className="jobsSaved">
+                                {visiblejob.map((job , index)=>( <>
+                                <div className="jobsSaved" key={index}>
                                    <div>
-                                     <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/3840px-Google_%22G%22_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="loading..."  style={{width: "70px" , height: "70px"}}/>
+                                     <img src={`https://www.google.com/s2/favicons?domain=${job.source}&sz=128`}alt="loading..."  style={{width: "70px" , height: "70px"}}/>
                                    </div>
                                    <div>
-                                    <div style={{fontSize: "24px" , fontWeight: "bold"}}>Software Engineer</div>
+                                    <div style={{fontSize: "24px" , fontWeight: "bold"}}>{job.title}</div>
                                     <div style={{fontSize: "20px" , fontWeight: "bold" , marginTop: "7px" , marginBottom: "6px"}}>Google</div>
                                     <div style={{display: "flex" , flexDirection: "row", gap: " 20px"}}>
                                         <div style={{display: "flex" , alignItems: "center" , gap : "10px" , marginRight: "7px"}}> <MapPin size={17}  />Bangalore , India</div>
@@ -77,6 +85,7 @@ function SavedJobs(){
                                     <div style={{marginTop: "10px" , fontSize: "18px"}}>Work on scalable system and help build products used by billions...</div>
 
                                    </div>
+                                   
                                    <div>
                                     <div style={{display: "flex" , flexDirection: "row", gap: "10px" , marginBottom: "30px"}}>
                                         <div><Bookmark size={39} style={{fill: "#f5b501" , color: "#f5b501" }} /></div>
@@ -93,7 +102,8 @@ function SavedJobs(){
 
 
                                 </div>
-                                <div className="jobsSaved">
+                                </>))}
+                                {/* <div className="jobsSaved">
                                    <div>
                                      <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Microsoft_logo.svg/960px-Microsoft_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20210729021049" alt="loading..."  style={{width: "70px" , height: "70px"}}/>
                                    </div>
@@ -123,8 +133,8 @@ function SavedJobs(){
                                    </div>
 
 
-                                </div>
-                                <div className="jobsSaved">
+                                </div> */}
+                                {/* <div className="jobsSaved">
                                    <div>
                                      <img src="https://logos-world.net/wp-content/uploads/2020/07/Accenture-Logo.png" alt="loading..."  style={{width: "90px" , height: "70px"}}/>
                                    </div>
@@ -154,7 +164,7 @@ function SavedJobs(){
                                    </div>
 
 
-                                </div>
+                                </div> */}
                               </div>
                              </div>
                              

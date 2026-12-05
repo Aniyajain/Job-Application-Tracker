@@ -135,6 +135,16 @@
       transform: scale(0.95);
   background-color: #b98200;
 }
+.btnApply:hover{
+    color: #f5b501;
+    background-color: white;
+    border: 2px solid #f5b501;
+
+}
+.btnApply:active{
+      transform: scale(0.95);
+  background-color: #b98200;
+}
 .btns{
     display: flex;
     flex-direction: row;
@@ -270,7 +280,7 @@ font-weight: 700;
     display: flex;
     justify-content: space-between;
     width: 740px;
-    height: 140px;
+    height: 160px;
      border: 1px solid  #D5E2EE;
      background-color: #F0F5FA;
      padding: 15px;
@@ -288,6 +298,7 @@ font-weight: 700;
 .jobdescript{
     color: #5B7690;
     margin: 6px;
+    /* padding: 9px; */
 }
 .Software{
     margin: 10px;
@@ -309,6 +320,12 @@ font-weight: 700;
     font-weight: 700;
     padding-left: 10px;
     margin-top: 30px;
+}
+.btnSave:hover{
+     color: #333;
+  border: 2px solid #f5b501;
+  background: transparent;
+  cursor: pointer;
 }
 .btnApply{
 

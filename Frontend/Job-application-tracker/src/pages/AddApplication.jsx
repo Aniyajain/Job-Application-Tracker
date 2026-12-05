@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import IITDLOGO from "../assets/IITDLOGO.png";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {ToastContainer, toast} from "react-toastify"
 function AddApplication() {
   const navigate = useNavigate();
@@ -34,6 +34,11 @@ function AddApplication() {
   const [salary, setSalary] = useState(0);
   const [jobs , setjobs] = useState([]);
   const [currentpage , setCurrentpage] = useState(0);
+  const [saved , setSaved] = useState(()=>{
+    return JSON.parse(localStorage.getItem("savedJobs")) || [];
+
+  })
+
   const JobData = async()=>{
     try {
       const response = await axios.post("http://localhost:5000/jobapi/createJob" , {
@@ -49,13 +54,13 @@ function AddApplication() {
         toast.success("Data send successfully");
           setjobs(response.data.jobs.jobs);
       setCurrentpage(0);
-        
+       
 
       }
       console.log(response.data);
       // console.log("Complete response:", response.data);
 console.log("Jobs:", response.data.jobs);
-console.log("Is Array:", Array.isArray(response.data.jobs));
+console.log("Is Array:", Array.isArray(response.data.jobs.jobs));
     
       
     } catch (error) {
@@ -70,6 +75,11 @@ console.log("Is Array:", Array.isArray(response.data.jobs));
   const jobsperpage = 2;
   const startIndex = currentpage*jobsperpage;
   const visiblejobs = jobs.slice(startIndex , startIndex+jobsperpage);
+  // console.log(saved);
+ 
+  useEffect(()=>{
+    localStorage.setItem("savedjobs", JSON.stringify(saved));
+  } , [saved]);
   return (
     <>
     <div>
@@ -269,7 +279,9 @@ console.log("Is Array:", Array.isArray(response.data.jobs));
               </div>
 
               <div className="btns">
-                <button className="btnReset">
+                <button className="btnReset" onClick={()=> {setTitle(""); setExperience(""); setJobType("") ; setLocation("Any Location");
+setSalary(0); setjobs([]);
+setCurrentpage(0);}}>
                   {" "}
                   <RotateCcw />
                   Reset
@@ -283,12 +295,14 @@ console.log("Is Array:", Array.isArray(response.data.jobs));
 
             <div className="allResult">
               <div className="sByside">
-
+{jobs.length == 0 && <><div style={{color: "#f5b501" , fontSize: "30px" , fontWeight: "bold"}}>No Jobs with this information</div></> }
+              {jobs.length>0 && (
                 <div className="titleResult">
-                  Showing 10 results for{" "}
-                  <span style={{ color: "#f5b501" }}>"Software Engineer"</span>
+                  Showing {jobs.length} results for{" "}
+                  <span style={{ color: "#f5b501" }}>{title}</span>
                   in <span style={{ color: "#f5b501" }}>"India"</span>{" "}
                 </div>
+              )}  
                 <div className="TimeDivisionJob">
                   <div className="sort">Sort By: </div>
                   <select className="recentJobs">
@@ -303,7 +317,7 @@ console.log("Is Array:", Array.isArray(response.data.jobs));
               
               <div className="Googlejob" key={Index}>
                 <img
-                  src="https://yt3.googleusercontent.com/r99eRlOesQkJe7pOzDY4JazAlhidoVp-0syxBnYjfeHdmUXGa5zOxcozaxKF2oPHg3RkglecZQ=s900-c-k-c0x00ffffff-no-rj"
+                   src={`https://www.google.com/s2/favicons?domain=${job.source}&sz=128`}
                   alt="loading..."
                   style={{
                     width: "50px",
@@ -323,7 +337,7 @@ console.log("Is Array:", Array.isArray(response.data.jobs));
                     </div>
                     <div className="iconAll">
                       {" "}
-                      <BriefcaseBusiness size={13} /> Full Time
+                      <BriefcaseBusiness size={13} /> {job.type === "" ? "Contract" : job.type}
                     </div>
                     <div className="iconAll">
                       <StarCheck size={13} />
@@ -331,7 +345,9 @@ console.log("Is Array:", Array.isArray(response.data.jobs));
                     </div>
                   </div>
                   <div className="jobdescript">
-                    {job.description}
+                     {job.snippet?.length > 200
+    ? job.snippet.slice(9, 110) + "..."
+    : job.snippet}
                   </div>
                 </div>
                 <div>
@@ -359,12 +375,18 @@ console.log("Is Array:", Array.isArray(response.data.jobs));
                     Posted 1 Day ago
                   </div>
                   <div className="btnAlign">
-                    <button className="btnSave">
-                      {" "}
+                    <button className="btnSave"  onClick={() =>
+    setSaved(prev =>
+      prev.some(item => item.id === job.id)
+        ? prev
+        : [...prev, job]
+    )
+  }>
+                    
                       <Bookmark />
-                      Save
+                       {saved.some(item => item.id === job.id) ? "Saved" : "Save"}
                     </button>
-                    <button className="btnApply">
+                    <button className="btnApply" onClick={()=> window.open(job.link , "_blank")}>
                       Apply Now <SquareArrowOutUpRight />
                     </button>
                   </div>
@@ -441,18 +463,22 @@ console.log("Is Array:", Array.isArray(response.data.jobs));
               //   </div>
               // </div> */}
               <div className="AllAppli">
-                <div style={{ fontWeight: "bold" }}>
-                  Showing 1-5 of 5 applications
+                {jobs.length >0 && (
+                  <>
+                  <div style={{ fontWeight: "bold" }}>
+                  Showing {currentpage+1} - {jobs.length/2} of {jobs.length} applications
                 </div>
                 <div>
                   <button className="leftbtn" onClick={()=>setCurrentpage(prev => prev-1)} disabled={currentpage === 0}>
                     <ChevronLeft size={14} />
                   </button>
-                  <span className="pageNo">1</span>
+                  <span className="pageNo">{currentpage+1}</span>
                   <button className="rightbtn" onClick={()=>setCurrentpage(prev => prev+1)} disabled ={(currentpage + 1) * jobsperpage >= jobs.length}>
                     <ChevronRight size={14} />
                   </button>
                 </div>
+                </>)}
+                  
               </div>
             </div>
           </div>
