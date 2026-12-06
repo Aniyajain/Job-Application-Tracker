@@ -37,23 +37,25 @@ function AddApplication() {
   const [saved, setSaved] = useState(() => {
     return JSON.parse(localStorage.getItem("savedJobs")) || [];
   });
-  const[ applied , setApplied] = useState(false);
-  const Appliedapplication = async () => {
+  const[ appliedJobs , setAppliedJobs] = useState([]);
+  const Appliedapplication = async (job) => {
     try {
       const response = await axios.post(
         "http://localhost:5000/applicationapi/createApplication",
         {
-          jobId: jobs.id,
-          jobTitle: jobs.Title,
-          company: jobs.company,
-          location: jobs.location,
-          jobtype: jobs.type,
+          jobId: job.link.split("/").pop(),
+          jobTitle: job.title,
+          company: job.company,
+          location: job.location,
+          jobtype: job.type,
         },
       );
  console.log(response.data);
-      if (response.status == 200) {
+      if (response.status == 201) {
         toast.success("Applied Successfully");
+         return true;
       }
+      console.log(response.data);
     } catch (error) {
       if (error.response && error.response.status == 409) {
         toast.info("Already Applied");
@@ -61,6 +63,7 @@ function AddApplication() {
         toast.error("something went wrong");
       }
     }
+    return false;
   };
 
   const JobData = async () => {
@@ -75,16 +78,20 @@ function AddApplication() {
           salary: salary,
         },
       );
-      if (response.status == 201) {
+      console.log("Application response:", response.data);
+      if (response.status == 200) {
         toast.success("Data send successfully");
         setjobs(response.data.jobs.jobs);
         setCurrentpage(0);
       }
       console.log(response.data);
+      console.log(jobs);
+      
       // console.log("Complete response:", response.data);
       console.log("Jobs:", response.data.jobs);
       console.log("Is Array:", Array.isArray(response.data.jobs.jobs));
     } catch (error) {
+       console.log("Application error:", error.response?.data || error.message);
       if (error.response && error.response.status == 500) {
         toast.error("Enter all  data correctly");
       } else {
@@ -96,9 +103,22 @@ function AddApplication() {
   const startIndex = currentpage * jobsperpage;
   const visiblejobs = jobs.slice(startIndex, startIndex + jobsperpage);
   // console.log(saved);
+//   console.log("Total Jobs:", jobs.length);
+// console.log("Current Page:", currentpage);
+// console.log("Start Index:", startIndex);
+// console.log("Visible Jobs:", visiblejobs);
+// console.log("Visible Jobs Count:", visiblejobs.length);
+
+// useEffect(() => {
+//     console.log("Jobs state updated:", jobs);
+//     console.log("Total jobs:", jobs.length);
+// }, [jobs]);
+// console.log("All jobs:", jobs);
+// console.log("First job ID:", jobs[0]?.id);
+// console.log("First job ID safe:", Number.isSafeInteger(jobs[0]?.id));
 
   useEffect(() => {
-    localStorage.setItem("savedjobs", JSON.stringify(saved));
+    localStorage.setItem("savedJobs", JSON.stringify(saved));
   }, [saved]);
   return (
     <>
@@ -170,7 +190,9 @@ function AddApplication() {
               Small steps everyday leads to big career goals
             </div>
           </div>
-
+{/* <button onClick={() => toast.success("Testing Toast!")}>
+    Test Toast
+</button> */}
           <div className="pt2">
             <div className="Headlinept2">
               <BriefcaseBusiness size={32} />
@@ -426,18 +448,23 @@ function AddApplication() {
                             ? "Saved"
                             : "Save"}
                         </button>
+                        
                         <button
                           className="btnApply"
-                          onClick={async () => {
-                           const success = await  Appliedapplication();
-                           if(success){
- window.open(job.link, "_blank");
-                            setApplied(true);
-                           }
-                           
-                          }}
+//                           
+  onClick={async () => {
+    const success = await Appliedapplication(job);
+
+    if (success) {
+      setAppliedJobs(prev => [...prev, job.link.split("/").pop()]);
+      window.open(job.link, "_blank");
+    }
+  }}
+
                         >
-                          {applied ? "Applied" :"Apply Now"} <SquareArrowOutUpRight />
+                           {appliedJobs.includes(job.link.split("/").pop())
+    ? "Applied"
+    : "ApplyNow"} <SquareArrowOutUpRight />
                         </button>
                       </div>
                     </div>

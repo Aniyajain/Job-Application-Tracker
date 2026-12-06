@@ -8,11 +8,11 @@ function SavedJobs(){
     const [hover , setHover] = useState(false);
     const[currentpage , setCurrentPage] = useState(0);
     const [saved , setSavedjob] = useState(()=>{
-        return JSON.parse(localStorage.getItem("savedjobs" )|| [])
+        return JSON.parse(localStorage.getItem("savedJobs" ))|| [];
     });
     const jobsperpage = 3;
     const startIndex = currentpage *jobsperpage;
-    const visiblejob = saved.slice(startIndex , currentpage+jobsperpage);
+    const visiblejob = saved.slice(startIndex , startIndex+jobsperpage);
     return(
         <div>
                           <div className="topalignment1">
@@ -65,7 +65,10 @@ function SavedJobs(){
                                 <div style={{fontSize: "20px" , marginLeft : "20px" , color: "gray"}}>Jobs you have saved for later. Don't miss out on these opportunity ! </div>
                                 </div>
                                 <div style={{display: "flex" , alignItems: "center" , gap: "12px" , color: hover ? "white":"#f5b501" , backgroundColor: hover ? "#F9D166" : "white",fontSize: "24px" , border: "2px solid #f5b501" , borderRadius: "12px" , height: "30px" ,padding: "7px", marginTop: "30px" , fontWeight: "bold" , marginLeft: "-12px"}} onMouseEnter={()=> setHover(true)}
-                                    onMouseLeave={()=>setHover(false)} onClick={()=>setCurrentPage(prev=>prev+1)}>View All <ArrowRight /></div>
+                                    onMouseLeave={()=>setHover(false)} onClick={()=> {if((currentpage + 1) * jobsperpage < saved.length){
+                                        setCurrentPage(prev=>prev+1);
+
+                                    }}}>View All <ArrowRight /></div>
                                 
                               </div>
                                <div>

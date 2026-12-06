@@ -1,3 +1,4 @@
+import axios from "axios";
 import{useState , useEffect } from "react";
 import React from "react";
 import "../pagesCSS/Application.css";
@@ -9,7 +10,21 @@ function Application(){
     const [saved , setSavedJobs] = useState(()=>{
         return JSON.parse(localStorage.getItem("savedjobs" )|| []);
     });
-    console.log(saved);
+    // console.log(saved);
+    const[application , setApplication] = useState([]);
+    useEffect(()=>{
+      const fetchApplication = async()=>{
+        try {
+          const response = await axios.get("http://localhost:5000/applicationapi/getApplication");
+          setApplication(response.data.appli);
+        } catch (error) {
+            console.log("Error fetching applications:", error);
+        }
+      }
+      fetchApplication();
+    }, []);
+   console.log("Application state:", application);
+    
     return(
         <div>
             <div className="topalignment1">
@@ -71,16 +86,16 @@ function Application(){
   </thead>
 
   <tbody>
-    {saved.map((job) => (
-      <tr className="Previousdata" key={job.id}>
+    {application.map((job) => (
+      <tr className="Previousdata" key={job._id}>
         <td className="ImgName">
           {job.company}
         </td>
 
-        <td>{job.title}</td>
+        <td>{job.jobTitle}</td>
 
         <td>
-          {job.savedOn || "Not available"}
+          {job.appliedAt || "Not available"}
         </td>
 
         <td>
@@ -98,7 +113,7 @@ function Application(){
 
     <tr>
       <td colSpan="5">
-        Showing {saved.length} saved jobs
+        Showing {application.length} saved jobs
       </td>
     </tr>
   </tbody>
