@@ -8,9 +8,16 @@ import IITDLOGO from "../assets/IITDLOGO.png";
 import { Navigate, useNavigate } from "react-router-dom";
 function Application(){
     const navigate = useNavigate();
-    const [saved , setSavedJobs] = useState(()=>{
-        return JSON.parse(localStorage.getItem("savedjobs" )|| []);
-    });
+    // const [saved , setSavedJobs] = useState(()=>{
+    //     return JSON.parse(localStorage.getItem("savedjobs" )|| []);
+    // });
+    const [saved, setSavedJobs] = useState(() => {
+    try {
+        return JSON.parse(localStorage.getItem("savedjobs") || "[]");
+    } catch (error) {
+        return [];
+    }
+});
     // console.log(saved);
     const[application , setApplication] = useState([]);
     const[currentpage , setCurrentPage] = useState(0);
