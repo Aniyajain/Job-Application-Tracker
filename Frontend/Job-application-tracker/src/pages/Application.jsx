@@ -21,7 +21,7 @@ function Application(){
     useEffect(()=>{
       const fetchApplication = async()=>{
         try {
-          const response = await axios.get("http://localhost:5000/applicationapi/getApplication");
+          const response = await axios.get("https://job-application-tracker-api-uois.onrender.com/applicationapi/getApplication");
           setApplication(response.data.appli);
         } catch (error) {
             console.log("Error fetching applications:", error);
@@ -33,7 +33,7 @@ function Application(){
 
    const deletejob = async(id)=>{
     try {
-      const response = await axios.delete("http://localhost:5000/applicationapi/deleteApplication" , {
+      const response = await axios.delete("https://job-application-tracker-api-uois.onrender.com/applicationapi/deleteApplication" , {
        data: {
           jobId: id,
         }

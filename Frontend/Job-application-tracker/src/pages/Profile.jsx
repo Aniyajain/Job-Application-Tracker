@@ -26,7 +26,7 @@ const displayName = name
         // useEffect(()=>{
         //     const user = async()=>{
         //         try {
-        //             const response = await axios.get("http://localhost:5000/api/getuser");
+        //             const response = await axios.get("https://job-application-tracker-api-uois.onrender.com/api/getuser");
         //             setEmail(response.data.person.Email);
         //         } catch (error) {
         //             console.log("Error fetching user data:", error);

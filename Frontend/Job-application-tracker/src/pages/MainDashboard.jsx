@@ -22,7 +22,7 @@ console.log("Email in Main:", email);
         useEffect(()=>{
           const fetchApplication = async()=>{
             try {
-              const response = await axios.get("http://localhost:5000/applicationapi/getApplication");
+              const response = await axios.get("https://job-application-tracker-api-uois.onrender.com/applicationapi/getApplication");
               setApplication(response.data.appli);
             } catch (error) {
                 console.log("Error fetching applications:", error);
@@ -98,6 +98,9 @@ console.log("Email in Main:", email);
     month: "short",
     year: "numeric"
   }).replace(",", " ,")}</div>
+  {/* mongodb+srv://AniyaJain:Aniyajain%407089@cluster0.fdkcly7.mongodb.net/Aniyajain@7089/ApplicationTracker
+  mongodb+srv://<db_username>:<db_password>@cluster0.fdkcly7.mongodb.net/</db_password>
+  MONGO_URI=mongodb+srv://AniyaJain:Aniyajain%407089@cluster0.fdkcly7.mongodb.net/ApplicationTracker?retryWrites=true&w=majority */}
                     </div>
                    <div className="statsArrange">
                      <div className="stats1">

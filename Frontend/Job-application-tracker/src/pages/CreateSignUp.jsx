@@ -11,7 +11,7 @@ function CreateSignUp(){
     const [password, setPassword] = useState("");
     const userRegister = async()=>{
         try {
-            const response = await axios.post("http://localhost:5000/api/createUser",
+            const response = await axios.post("https://job-application-tracker-api-uois.onrender.com/api/createUser",
             {
                 Email : email,
                 Password : password,

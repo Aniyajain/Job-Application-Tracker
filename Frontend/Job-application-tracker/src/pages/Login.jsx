@@ -12,7 +12,7 @@ function Login(){
     const navigate = useNavigate();
     const login = async()=>{
         try {
-            const response = await axios.post("http://localhost:5000/api/LoginUser"
+            const response = await axios.post("https://job-application-tracker-api-uois.onrender.com/api/LoginUser"
             ,  {
             Email : email,
             Password : password

@@ -41,7 +41,7 @@ function AddApplication() {
   const Appliedapplication = async (job) => {
     try {
       const response = await axios.post(
-        "http://localhost:5000/applicationapi/createApplication",
+        "https://job-application-tracker-api-uois.onrender.com/applicationapi/createApplication",
         {
           jobId: job.link.split("/").pop(),
           jobTitle: job.title,
@@ -69,7 +69,7 @@ function AddApplication() {
   const JobData = async () => {
     try {
       const response = await axios.post(
-        "http://localhost:5000/jobapi/createJob",
+        "https://job-application-tracker-api-uois.onrender.com/jobapi/createJob",
         {
           title: title,
           location: location,

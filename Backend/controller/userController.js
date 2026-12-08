@@ -1,3 +1,4 @@
+
 const user = require("../model/userSchema");
 const {isValidEmail, isValidPassword} = require("../utils/Validators");
 
@@ -48,4 +49,16 @@ const LoginUser = async(req, res)=>{
         
     }
 }
-module.exports = {createUser, LoginUser};
+const Getuser = async(req, res)=>{
+    try {
+        const person = await user.findOne({ Email: req.query.email}).select("Email");
+        if(!person){
+            return res.status(404).json({msg: "user does not found "});
+        }
+        res.status(200).json({msg: "User data got successfully" , person});
+    } catch (error) {
+        res.status(500).json({msg: "error in getting student data" , error});
+        
+    }
+}
+module.exports = {createUser, LoginUser , Getuser};
