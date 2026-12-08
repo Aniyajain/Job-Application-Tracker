@@ -92,7 +92,12 @@ console.log("Email in Main:", email);
                          <div className="userName">Hey! {displayName} </div>
                          <div className="tagline">Track your job applications, stay organised , and never miss opportunity</div>
                        </div>
-                        <div className="todaydate"> <CalendarDays />Mon , 05 Oct 2026</div>
+                        <div className="todaydate"> <CalendarDays />{new Date().toLocaleDateString("en-GB", {
+    weekday: "short",
+    day: "2-digit",
+    month: "short",
+    year: "numeric"
+  }).replace(",", " ,")}</div>
                     </div>
                    <div className="statsArrange">
                      <div className="stats1">
