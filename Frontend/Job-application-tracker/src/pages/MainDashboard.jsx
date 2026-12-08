@@ -1,9 +1,11 @@
+import axios from "axios";
 import react from "react";
 import {useNavigate} from "react-router-dom";
 import {  Bell , CircleUser , Search , House, LayoutGrid ,SquarePlus, Bookmark, LogOut , Goal, ChartLine,Handshake , Clock9, X ,SquareText, Clock , Check, ArrowRight, MoveUp , CalendarDays, BriefcaseBusiness, MoveDown, MoveRight } from "lucide-react";
 import IITDLOGO from "../assets/IITDLOGO.png";
 import "../pagesCSS/MainDashboard.css";
 import { useLocation } from "react-router-dom";
+import{useState , useEffect } from "react";
 
 function MainDashboard(){
     const navigate  = useNavigate();
@@ -12,6 +14,34 @@ function MainDashboard(){
     const email = location.state?.email;
     const name = email?.split("@")[0];
     const displayName  = name? name.charAt(0).toUpperCase() + name.slice(1): "";
+
+    console.log("Main location state:", location.state);
+console.log("Email in Main:", email);
+
+    const[application , setApplication] = useState([]);
+        useEffect(()=>{
+          const fetchApplication = async()=>{
+            try {
+              const response = await axios.get("http://localhost:5000/applicationapi/getApplication");
+              setApplication(response.data.appli);
+            } catch (error) {
+                console.log("Error fetching applications:", error);
+            }
+          }
+          fetchApplication();
+        }, []);
+       console.log("Application state:", application);
+         const[currentpage , setCurrentPage] = useState(0);
+           const jobsperpage = 5;
+    const startIndex = currentpage *jobsperpage;
+    // const visiblejob = application.slice(startIndex , startIndex+jobsperpage);
+    const visiblejob = [...application]
+  .sort((a, b) => new Date(b.appliedAt) - new Date(a.appliedAt))
+  .slice(startIndex, startIndex + jobsperpage);
+
+  const countInterview = application.filter((job)=> job.status === "Interview").length;
+  const countPending = application.filter((job)=> job.status === "Pending").length;
+  const countRejected = application.filter((job)=> job.status === "Rejected").length;
 
     return(
         <div className="bdy">
@@ -46,7 +76,11 @@ function MainDashboard(){
                     <div className="bt1" onClick={()=>(navigate("/Applications"))}> <LayoutGrid />Application</div>
                     <div className="bt1" onClick={()=>(navigate("/Add"))}> <SquarePlus />Add Applications</div>
                     <div className="bt1" onClick={()=>(navigate("/SavedJobs"))}> <Bookmark />Saved Jobs</div>
-                    <div className="bt1" onClick={()=>(navigate("/Profile"))}> <CircleUser  />Profile</div>
+                    <div className="bt1" onClick={()=>(navigate("/Profile", {
+    state: {
+        email: email
+    }
+}))}> <CircleUser  />Profile</div>
                     <div className="bt1" onClick={()=>(navigate("/Logout"))}> <LogOut />Logout</div>
                     </div>
                     
@@ -64,25 +98,25 @@ function MainDashboard(){
                      <div className="stats1">
                         <div className="iconSize"><SquareText  style={{color:"white" , backgroundColor: "#f5b501", borderRadius: "20px"}}/></div>
                         <div className="App">Total Application</div>
-                        <div className="count">8</div>
+                        <div className="count">{application.length}</div>
                         <div className="updateInStats"> <MoveUp  size={13}/> + 2 this week</div>
                     </div>
                      <div className="stats2">
                         <div className="iconSize"><Check  style={{color:"white" , backgroundColor: "green", borderRadius: "20px"}}/></div>
                         <div className="App">Interviews</div>
-                        <div className="count">2</div>
+                        <div className="count">{countInterview}</div>
                         <div className="updateInStats"> <MoveUp  size={11}/> + 1 this week</div>
                     </div>
                      <div className="stats3">
                         <div className="iconSize"><Clock  style={{color:"white" , backgroundColor: "blue", borderRadius: "20px"}}/></div>
                         <div className="App">Pending</div>
-                        <div className="count">4</div>
+                        <div className="count">{countPending}</div>
                         <div className="updateInStats"> No Change</div>
                     </div>
                     <div className="stats4">
                         <div className="iconSize"><X   style={{color:"white" , backgroundColor: "red", borderRadius: "20px"}}/></div>
                         <div className="App">Rejected</div>
-                        <div className="count">8</div>
+                        <div className="count">{countRejected}</div>
                         <div className="updateInStats"> <MoveDown size={10}/> + 2 this week</div>
                     </div>
                    
@@ -91,7 +125,7 @@ function MainDashboard(){
                    <div className="pt2bx3">
                     <div className="briefcase">
                         <div className="RecentIcon"> <BriefcaseBusiness size={29} style={{color: "#f5b501"}}/>Recent Applications</div>
-                    <div className="ViewAll">View All <MoveRight /></div>
+                    <div className="ViewAll" onClick={()=>(navigate("/Applications"))}>View All <MoveRight /></div>
                     </div>
                     <div>
                         <table>
@@ -103,7 +137,8 @@ function MainDashboard(){
                                     <th>Status</th>
                                     <th>Action</th>
                                 </tr>
-                                <tr className="dataOfTable">
+                                 </thead>
+                                {/* <tr className="dataOfTable">
                                     <td>TCS</td>
                                     <td>Software Developer Intern</td>
                                     <td>Sep 28, 2025</td>
@@ -117,8 +152,9 @@ function MainDashboard(){
                                     <td>Sep 26, 2025</td>
                                     <td> <span className="Applied">Applied</span></td>
                                     <td>...</td>
-                                </tr>
-                                <tr className="dataOfTable">
+                                </tr> */}
+                                
+                                {/* <tr className="dataOfTable">
                                     <td>Flipkart</td>
                                     <td>Research Intern</td>
                                     <td>Aug 28, 2026</td>
@@ -144,7 +180,40 @@ function MainDashboard(){
                                     <td > <span className="Reject">Rejected</span></td>
                                     <td>...</td>
                                 </tr>
-                            </thead>
+                            </thead> */}
+                            <tbody>
+  {visiblejob.map((job) => (
+    <tr className="dataOfTable" key={job._id}>
+
+      <td>{job.company}</td>
+
+      <td>{job.jobTitle}</td>
+
+      <td>
+        {new Date(job.appliedAt).toLocaleDateString("en-IN")}
+      </td>
+
+      <td>
+        <span
+          className={
+            job.status === "Applied"
+              ? "Applied"
+              : job.status === "Interview"
+              ? "interview"
+              : job.status === "Rejected"
+              ? "Reject"
+              : "Applied"
+          }
+        >
+          {job.status}
+        </span>
+      </td>
+
+      <td>...</td>
+
+    </tr>
+  ))}
+</tbody>
                         </table>
                     </div>
                    </div>

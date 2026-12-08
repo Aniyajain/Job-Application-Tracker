@@ -68,7 +68,7 @@ function SavedJobs(){
                                     onMouseLeave={()=>setHover(false)} onClick={()=> {if((currentpage + 1) * jobsperpage < saved.length){
                                         setCurrentPage(prev=>prev+1);
 
-                                    }}}>View All <ArrowRight /></div>
+                                    }}}>Next <ArrowRight /></div>
                                 
                               </div>
                                <div>

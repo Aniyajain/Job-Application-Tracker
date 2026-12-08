@@ -1,10 +1,50 @@
+import axios from "axios";
 import React from "react";
 import "../pagesCSS/Profile.css";
 import {Search ,Bell, CircleUser, LogOut, Bookmark , SquarePlus, LayoutGrid , House, Goal, BriefcaseBusiness, MapPin, ChartNoAxesColumnIncreasing, IndianRupee , RotateCcw, StarCheck , SquareArrowOutUpRight, User, Pencil, ScrollText, Mail, Phone, GraduationCap  }from "lucide-react";
 import IITDLOGO from "../assets/IITDLOGO.png";
 import { Navigate, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 function Profile(){
     const navigate = useNavigate();
+        const location = useLocation();
+        // const location = useLocation();
+
+const email = location.state?.email || "";
+
+const name = email ? email.split("@")[0] : "";
+
+const displayName = name
+    ? name.charAt(0).toUpperCase() + name.slice(1)
+    : "";
+    
+        // const email = location.state?.email || "";
+        // const name = email?.split("@")[0] || email.split("@")[0];
+        // const displayName  = name? name.charAt(0).toUpperCase() + name.slice(1): "";
+// const [email , setEmail] = useState("");
+        // useEffect(()=>{
+        //     const user = async()=>{
+        //         try {
+        //             const response = await axios.get("http://localhost:5000/api/getuser");
+        //             setEmail(response.data.person.Email);
+        //         } catch (error) {
+        //             console.log("Error fetching user data:", error);
+        //         }
+        //     }
+        //     user();
+        // }, []);
+//         const name = email ? email.split("@")[0] : "";
+
+// const displayName = name
+//   ? name.charAt(0).toUpperCase() + name.slice(1)
+//   : "";
+        //  const name = email?.split("@")[0] || email.split("@")[0];
+        // const displayName  = name? name.charAt(0).toUpperCase() + name.slice(1): "";
+        console.log("Email in Main:", email);
+        console.log("Profile location state:", location.state);
+        console.log("Email in Profile:", email);
+
     return(
  <div>
                    <div className="topalignment1">
@@ -36,7 +76,11 @@ function Profile(){
                            <div className="bt1" onClick={()=>navigate("/Applications")}> <LayoutGrid />Application</div>
                            <div className="bt1" onClick={()=>(navigate("/Add"))}> <SquarePlus />Add Applications</div>
                            <div className="bt1" onClick={()=>navigate("/SavedJobs")}> <Bookmark />Saved Jobs</div>
-                           <div className="bt1" onClick={()=>navigate("/Profile")}> <CircleUser  />Profile</div>
+                           <div className="bt1" onClick={()=>navigate("/Profile" , {
+    state: {
+        email: email
+    }
+})}> <CircleUser  />Profile</div>
                            <div className="bt1" onClick={()=>navigate("/Logout")}> <LogOut />Logout</div>
                            </div>
                            
@@ -63,11 +107,11 @@ function Profile(){
                         <div style={{display: "flex" , alignItems: "center" , gap: "12px", marginLeft: "10px", fontSize: "30px", marginBottom: "10px" , fontWeight: "bold" , fontSize: "24px"}}> <ScrollText size={34} />Personal Details</div>
                         <div style={{display: "flex", flexDirection: "row" , gap: "12px" , fontSize: "21px"}}>
                             <div style={{display: "flex" , alignItems: "center" , gap: "12px", marginBottom: "20px" , marginTop: "20px" }}> <User/>Name</div>
-                        <div style={{ marginBottom: "20px" , marginTop: "20px" , marginLeft: "40px"}}>Aniya Jain</div>
+                        <div style={{ marginBottom: "20px" , marginTop: "20px" , marginLeft: "40px"}}>{displayName}</div>
                         </div>
                        <div  style={{display: "flex", flexDirection: "row" , gap: "12px" , fontSize: "21px"}}>
                          <div style={{display: "flex" , alignItems: "center" ,  gap: "12px" , marginBottom: "20px" , marginTop: "20px" }}><Mail />Email</div>
-                        <div style={{ marginBottom: "20px" , marginTop: "20px" , marginLeft: "40px"}}>aniyajain@gmail.com</div>
+                        <div style={{ marginBottom: "20px" , marginTop: "20px" , marginLeft: "40px"}}>{email}</div>
                        </div>
                         <div  style={{display: "flex", flexDirection: "row" , gap: "12px" , fontSize: "21px"}}>
                             <div style={{display: "flex" , alignItems: "center" , gap: "12px", marginBottom: "20px", marginTop: "20px" }}> <Phone />Mobile</div>

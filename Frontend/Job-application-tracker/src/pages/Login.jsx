@@ -21,15 +21,21 @@ function Login(){
         )
         if(response.status == 200){
             toast.success("Login Successfully");
+             console.log("Email entered:", email);
+    console.log("Login response:", response.data);
             setTimeout(()=>{
-                navigate("/Main",  {state : { email :response.data.Email}});
+                navigate("/Main",  {state: {
+        email: email
+    }});
             }, 1000)
             
         }
         
         console.log(response.data);
+      
+    }
        
-        } catch (error) {
+         catch (error) {
             if(error.response?.status == 404){
                 toast.info("User with this email does not exists");
             }else if(error.response?.status == 400){

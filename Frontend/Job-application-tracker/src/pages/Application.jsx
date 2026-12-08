@@ -1,8 +1,9 @@
 import axios from "axios";
 import{useState , useEffect } from "react";
+import { ToastContainer, toast } from "react-toastify";
 import React from "react";
 import "../pagesCSS/Application.css";
-import {Search ,Bell, CircleUser, LogOut, Bookmark , SquarePlus, LayoutGrid , House, Goal, BriefcaseBusiness, MapPin, ChartNoAxesColumnIncreasing, IndianRupee , RotateCcw, StarCheck , SquareArrowOutUpRight, BookText, Eye, Trash, ChevronLeft, ChevronRight}from "lucide-react";
+import {Search ,Bell, CircleUser, LogOut, Bookmark , SquarePlus, LayoutGrid , House, Goal, BriefcaseBusiness, MapPin, ChartNoAxesColumnIncreasing, IndianRupee , RotateCcw, StarCheck , SquareArrowOutUpRight, BookText, Eye, Trash, ChevronLeft, ChevronRight, ArrowRight}from "lucide-react";
 import IITDLOGO from "../assets/IITDLOGO.png";
 import { Navigate, useNavigate } from "react-router-dom";
 function Application(){
@@ -12,6 +13,11 @@ function Application(){
     });
     // console.log(saved);
     const[application , setApplication] = useState([]);
+    const[currentpage , setCurrentPage] = useState(0);
+     const [hover , setHover] = useState(false);
+    const jobsperpage = 3;
+    const startIndex = currentpage *jobsperpage;
+    const visiblejob = application.slice(startIndex , startIndex+jobsperpage);
     useEffect(()=>{
       const fetchApplication = async()=>{
         try {
@@ -24,8 +30,38 @@ function Application(){
       fetchApplication();
     }, []);
    console.log("Application state:", application);
+
+   const deletejob = async(id)=>{
+    try {
+      const response = await axios.delete("http://localhost:5000/applicationapi/deleteApplication" , {
+       data: {
+          jobId: id,
+        }
+      });
+      
+      console.log(response.data);
+      if(response.status == 200){
+        toast.success("Deleted Successfully");
+        setApplication((prev) =>
+        prev.filter((item) => item.jobId !== id)
+      );
+      }
+      
+    } catch (error) {
+      if(error.response && error.response.status == 409){
+        toast.info("Does not exists in system");
+
+      }else{
+        toast.error("Error in deleting application" , error);
+      }
+      
+    }
+   }
+
+  //  const jobId = job.link.split("/").pop();
     
     return(
+      <>
         <div>
             <div className="topalignment1">
         <div className="logotitle">
@@ -36,6 +72,7 @@ function Application(){
           onClick={()=> navigate("/")} />
           <h1>Job Application Tracker</h1>
         </div>
+         <ToastContainer />
         <div className="bell">
             <div> <input type="text" placeholder="Search Jobs , Companies.." />  <Search  size={19}/>  </div>
             <div className="user">  
@@ -69,9 +106,14 @@ function Application(){
     <div style={{color: "gray", width: "400px" , marginLeft: "20px" , fontSize: "20px"}}>View and track all your job applications here. </div>
         </div>
         <div >
-            <select className="AllStatus" >
+          <button style={{display: "flex" , alignItems: "center" , gap: "12px" , color: hover ? "white":"#f5b501" , backgroundColor: hover ? "#F9D166" : "white",fontSize: "24px" , border: "2px solid #f5b501" , borderRadius: "12px" , height: "30px" ,padding: "7px", marginTop: "30px" , fontWeight: "bold" , marginLeft: "-12px"}} onMouseEnter={()=> setHover(true)}
+                                    onMouseLeave={()=>setHover(false)} onClick={()=> {if((currentpage + 1) * jobsperpage < saved.length){
+                                        setCurrentPage(prev=>prev+1);
+
+                                    }}}>Next <ArrowRight /></button>
+            {/* <select className="AllStatus" >
             <option > All Status</option>
-            </select>
+            </select> */}
             </div>
     </div>
     <table>
@@ -95,7 +137,9 @@ function Application(){
         <td>{job.jobTitle}</td>
 
         <td>
-          {job.appliedAt || "Not available"}
+            {job.appliedAt
+    ? new Date(job.appliedAt).toLocaleDateString("en-IN")
+    : "Not available"}
         </td>
 
         <td>
@@ -105,7 +149,7 @@ function Application(){
         <td>
           <span>
             <Eye />
-            <Trash style={{ color: "red" }} />
+            <Trash style={{ color: "red" }} onClick={()=>deletejob(job.jobId)} />
           </span>
         </td>
       </tr>
@@ -180,6 +224,7 @@ function Application(){
       </div>
 
         </div>
+        </>
     )
 }
 export default Application;
