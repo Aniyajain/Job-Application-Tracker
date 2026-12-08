@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/react";
 import react from "react";
 import { Routes, Route } from "react-router-dom";
 import Login from "./pages/Login";
@@ -11,6 +12,7 @@ import Profile from "./pages/Profile";
 import SavedJobs from "./pages/SavedJobs";
 function App() {
   return (
+    <>
     <Routes>
       <Route path="/" element={<InterfacePage />} />
       <Route path="/signup" element={<CreateSignUp />} />
@@ -21,7 +23,10 @@ function App() {
       <Route path="/Logout" element={<Logout />} />
       <Route path="/Profile" element={<Profile />} />
       <Route path="/SavedJobs" element={<SavedJobs />} />
+     
     </Routes>
+     <Analytics />
+     </>
   );
 }
 export default App;
